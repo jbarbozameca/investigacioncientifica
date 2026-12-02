@@ -51,12 +51,16 @@
       'en el formato que necesite para su protocolo o su tesis.</p>' +
       '<div class="toolbar">' +
         '<button class="btn pri sm" id="opAdd">+ Agregar variable</button>' +
-        '<button class="btn sm" id="opMd">⧉ Copiar como tabla Markdown</button>' +
-        '<button class="btn sm" id="opTsv">⧉ Copiar para Word o Excel</button>' +
+        '<button class="btn sm" id="opDocx">↓ Word (.docx)</button>' +
+        '<button class="btn sm" id="opXlsx">↓ Excel (.xlsx)</button>' +
+        '<button class="btn sm" id="opMd">⧉ Copiar como Markdown</button>' +
+        '<button class="btn sm" id="opTsv">⧉ Copiar y pegar</button>' +
         '<button class="btn sm" id="opEj">Cargar ejemplo</button>' +
         '<button class="btn sm" id="opClr">Vaciar</button>' +
         '<span class="tiny">' + f.length + ' variable(s)</span>' +
-      '</div>';
+      '</div>' +
+      '<p class="tiny" style="margin:-4px 0 10px">El Word sale en A4 apaisado, con la cabecera repetida en ' +
+      'cada página, listo para pegar en el protocolo. El Excel sale con filtros y la primera fila fija.</p>';
 
     h += f.map(function (r, i) {
       return '<details class="step"><summary><span class="n">' + (i + 1) + '</span><span>' +
@@ -126,6 +130,22 @@
       if (e.target.id === 'opClr') { guarda([{}]); render(node); return; }
       if (e.target.id === 'opMd') { T.copy(md(filas()), 'Tabla copiada en formato Markdown'); return; }
       if (e.target.id === 'opTsv') { T.copy(tsv(filas()), 'Tabla copiada: péguela en Word o Excel'); return; }
+      if (e.target.id === 'opDocx' || e.target.id === 'opXlsx') {
+        var fe = filas();
+        var t = {
+          titulo: 'Tabla de operacionalización de variables',
+          hoja: 'Operacionalizacion',
+          nota: 'Elaborada con la herramienta de Metodología de Investigación Clínica y Redacción ' +
+                'Científica · Tau Clinical Research · Dr. Joshuan J. Barboza',
+          headers: COLS.map(function (c) { return c[1]; }),
+          rows: fe.map(function (r) {
+            return COLS.map(function (c) { return String(r[c[0]] || ''); });
+          })
+        };
+        if (e.target.id === 'opDocx') window.EXPORTAR.docx(t, 'operacionalizacion-de-variables');
+        else window.EXPORTAR.xlsx(t, 'operacionalizacion-de-variables');
+        return;
+      }
       if (e.target.matches('[data-opdel]')) {
         var f2 = filas(); f2.splice(parseInt(e.target.getAttribute('data-opdel'), 10), 1);
         if (!f2.length) f2.push({});
@@ -181,6 +201,8 @@
           '<div class="fld" style="margin:0"><button class="btn sm" data-t1del="' + i + '">Quitar</button></div></div>';
       }).join('');
       h += '<div class="toolbar"><button class="btn pri sm" id="t1add">+ Agregar variable</button>' +
+        '<button class="btn sm" id="t1docx">↓ Word (.docx)</button>' +
+        '<button class="btn sm" id="t1xlsx">↓ Excel (.xlsx)</button>' +
         '<button class="btn sm" id="t1copy">⧉ Copiar plantilla</button></div></div>';
 
       /* vista previa */
@@ -246,6 +268,41 @@
         s.vars.splice(parseInt(e.target.getAttribute('data-t1del'), 10), 1); save(s); paint(); return;
       }
       if (e.target.id === 't1copy') { T.copy(plantilla(), 'Plantilla de la Tabla 1 copiada'); return; }
+      if (e.target.id === 't1docx' || e.target.id === 't1xlsx') {
+        var s1 = st(), gs1 = s1.grupos;
+        var heads = ['Característica', 'Total (n = [N])']
+          .concat(gs1.map(function (g) { return g + ' (n = [n])'; }))
+          .concat(s1.p ? ['p'] : []);
+        var rows = [];
+        s1.vars.forEach(function (v) {
+          var cell = v.t === 'media' ? '[media] ([DE])'
+            : v.t === 'mediana' ? '[mediana] [[P25]–[P75]]'
+            : v.t === 'prop' ? '[n] ([%])'
+            : v.t === 'tasa' ? '[eventos] / [personas-año]'
+            : '[n] ([%])';
+          var etiqueta = v.n + (v.t === 'media' ? ', media (DE)' : v.t === 'mediana' ? ', mediana [RIQ]' : '');
+          rows.push([etiqueta, cell].concat(gs1.map(function () { return cell; }))
+            .concat(s1.p ? ['[p]'] : []));
+          if (v.t === 'cat') {
+            ['    [categoría 1]', '    [categoría 2]', '    [categoría 3]'].forEach(function (c) {
+              rows.push([c, '[n] ([%])'].concat(gs1.map(function () { return '[n] ([%])'; }))
+                .concat(s1.p ? [''] : []));
+            });
+          }
+        });
+        var t1 = {
+          titulo: 'Tabla 1. Características basales de la población de estudio',
+          hoja: 'Tabla 1',
+          nota: 'DE: desviación estándar; RIQ: rango interquartílico. Los valores se presentan como media (DE) ' +
+                'para variables con distribución simétrica, mediana [RIQ] para variables con distribución ' +
+                'asimétrica y n (%) para variables categóricas. Sustituya los marcadores entre corchetes por ' +
+                'sus propios resultados.',
+          headers: heads, rows: rows
+        };
+        if (e.target.id === 't1docx') window.EXPORTAR.docx(t1, 'tabla-1-caracteristicas-basales');
+        else window.EXPORTAR.xlsx(t1, 'tabla-1-caracteristicas-basales');
+        return;
+      }
     });
     node.addEventListener('change', function (e) {
       var s = st();
