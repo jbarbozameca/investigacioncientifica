@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología de Investigación Clínica y Redacción Científica — Tau Clinical Research</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <button class="burger" id="burger" aria-label="Abrir módulos">☰</button>
+
+    <a class="brand" href="#inicio">
+      <img class="logo" src="img/tau-emblem.png" alt="Tau Clinical Research">
+      <span class="brand-tx">
+        <b>TAU</b> CLINICAL RESEARCH
+        <i>Elaborado por Dr. Joshuan J. Barboza · Docente Investigador · Universidad Señor de Sipán</i>
+      </span>
+    </a>
+
+    <div class="topbar-act">
+      <div class="progress-mini" title="Avance registrado">
+        <svg viewBox="0 0 36 36" class="ring"><circle cx="18" cy="18" r="15.9" class="ring-bg"/>
+          <circle cx="18" cy="18" r="15.9" class="ring-fg" id="ringFg"/></svg>
+        <span id="ringTx">0%</span>
+      </div>
+      <button class="btn ghost sm" id="btnSearch" title="Buscar en toda la herramienta">⌕ Buscar</button>
+      <button class="btn ghost sm" id="btnTeach" title="Herramientas para el docente">⌁ Modo docente</button>
+      <button class="btn ghost sm" id="btnDossier" title="Consolidado de todo lo que has escrito">▤ Mi manuscrito</button>
+      <button class="btn ghost sm icon" id="btnTheme" title="Claro / oscuro">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Módulos"></nav>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-c foot-brand">
+      <span class="foot-logo"><img src="img/tau-logo.png" alt="Tau Clinical Research"></span>
+      <p class="ids">Investigación clínica, síntesis de evidencia y formación metodológica</p>
+    </div>
+    <div class="foot-c">
+      <strong>Autor y responsable académico</strong>
+      <p>Dr. Joshuan J. Barboza Meca<br>
+      Doctor en Investigación Clínica y Traslacional · Investigador Distinguido RENACYT<br>
+      Docente investigador, Vicerrectorado de Investigación, Universidad Señor de Sipán<br>
+      Miembro Cochrane (USIL–INS) · Red de Métodos de Investigación Clínica y Meta-análisis</p>
+      <p class="ids">ORCID 0000-0002-2896-1407 · Scopus 57204457871 · ResearcherID N-8950-2017</p>
+    </div>
+    <div class="foot-c">
+      <strong>Diplomado de Especialización en Revisiones Sistemáticas y Meta-análisis</strong>
+      <p>Cuatro meses · 240 horas · 32 créditos · certificado por Tau Clinical Research.
+         Cada participante sale con un manuscrito en ruta a una revista Scopus.</p>
+      <p><a class="btn gold" href="https://investigaciontau.com/cursos-online/">Quiero inscribirme al diplomado →</a></p>
+      <p class="ids">investigaciontau.com/cursos-online/ · Coordinación: +51 992108520</p>
+    </div>
+    <div class="foot-c">
+      <strong>Uso</strong>
+      <p>Material docente de Tau Clinical Research. Las lecturas son texto original del autor;
+         las fuentes del acervo se citan para que el estudiante acuda al original. Los instrumentos
+         de medición se describen con su licencia y su vía legítima de obtención.</p>
+      <p class="ids" id="verTag"></p>
+    </div>
+  </div>
+  <div class="foot-ai">
+    <p>El código de esta herramienta HTML fue potenciado con ayuda de IA (Claude, Anthropic).
+       El contenido metodológico, las lecturas, las fórmulas y la selección bibliográfica son
+       responsabilidad del autor.</p>
+  </div>
+</footer>
+
+<!-- Buscador -->
+<div class="modal" id="mSearch" hidden>
+  <div class="modal-box">
+    <header><h3>Buscar</h3><button class="x" data-close>×</button></header>
+    <div class="modal-body">
+      <input type="search" id="qSearch" placeholder="sesgo de colisionador, Schoenfeld, PHQ-9, caso-control…" autocomplete="off">
+      <div id="qRes" class="qres"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modo docente -->
+<div class="modal wide" id="mTeach" hidden>
+  <div class="modal-box">
+    <header><h3>Modo docente</h3><button class="x" data-close>×</button></header>
+    <div class="modal-body" id="teachBody"></div>
+  </div>
+</div>
+
+<!-- Mi manuscrito -->
+<div class="modal wide" id="mDossier" hidden>
+  <div class="modal-box">
+    <header><h3>Mi manuscrito — consolidado</h3><button class="x" data-close>×</button></header>
+    <div class="modal-body" id="dossierBody"></div>
+  </div>
+</div>
+
+<!-- Proyección -->
+<div class="project" id="projector" hidden>
+  <button class="x big" id="projClose">×</button>
+  <div class="proj-in" id="projIn"></div>
+  <div class="proj-nav">
+    <button class="btn" id="projPrev">← Anterior</button>
+    <span id="projCount"></span>
+    <button class="btn" id="projNext">Siguiente →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/core.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/refs2.js"></script>
+<script src="js/render.js"></script>
+<script src="js/content-inicio.js"></script>
+<script src="js/content-pregunta.js"></script>
+<script src="js/content-enfermeria.js"></script>
+<script src="js/content-enfermeria2.js"></script>
+<script src="js/content-educacion.js"></script>
+<script src="js/content-disenos.js"></script><script src="js/content-disenos2.js"></script>
+<script src="js/content-variables.js"></script>
+<script src="js/content-poblacion.js"></script>
+<script src="js/content-instrumentos.js"></script>
+<script src="js/content-sesgos.js"></script>
+<script src="js/content-estadistica.js"></script><script src="js/content-estadistica2.js"></script><script src="js/content-estadistica3.js"></script><script src="js/content-estadistica4.js"></script>
+<script src="js/content-escritura.js"></script>
+<script src="js/content-escritura2.js"></script>
+<script src="js/content-cierre.js"></script>
+<script src="js/tool-samplesize.js"></script>
+<script src="js/ss-a.js"></script>
+<script src="js/ss-b.js"></script>
+<script src="js/ss-c.js"></script>
+<script src="js/ss-d.js"></script>
+<script src="js/tool-exportar.js"></script><script src="js/tool-dag.js"></script>
+<script src="js/tool-tables.js"></script>
+<script src="js/tool-stattest.js"></script>
+<script src="js/docente-respuestas.js"></script><script src="js/docente-respuestas2.js"></script><script src="js/docente-respuestas3.js"></script><script src="js/tool-actividades.js"></script><script src="js/tool-docente.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
